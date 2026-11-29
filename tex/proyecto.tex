@@ -1,0 +1,63 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\graphicspath{{../img}}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, babel}
+\usepackage{float}
+
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		{\Large\bfseries Universidad Nacional Autónoma de México\par}
+		\vspace{0.5cm}
+		{\scshape\Large Facultad de Estudios Superiores Acatlán\par}
+		\vspace{0.5cm}
+		{\bfseries\Large Licenciatura en Matemáticas Aplicadas y Computación\par}
+		\vspace{0.5cm}
+		{\Huge Calidad del Aire en la CDMX: Proyecto Final de Administración de Bases de Datos\par}
+		\vspace{0.5cm}
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.3\textwidth]{1.jpg}
+		\end{figure}
+		{\itshape\Large Presentado por\par}
+		\vspace{1cm}
+		{\Large Salgado Urtes Alexis\\Toledo Hernández Misael\\Villafuerte Aguilar Christian Gabriel\par}
+		\vspace{0.5cm}
+		{\bfseries\Large Administración de Bases de Datos, grupo 1702}
+	\end{titlepage}
+	
+	\tableofcontents
+	\newpage
+	
+	\section{Introducción: escenario a resolver}
+		La Ciudad de México recoge distintas métricas sobre la calidad del aire en la región. Tanto la Red Automática de Monitoreo Atmosférico (RAMA) como el Índice de Calidad del Aire han sido publicados en la página oficial de la ciudad. De manera similar, el Marco Geoestadístico (MG) del INEGI recoge datos geográficos sobre toda la República, útiles para el análisis. 
+		
+		Aunque estos datos son de acceso público, se encuentran en sitios separados, en formatos distintos y con granularidades diferentes: RAMA es diaria, el ICA es horario y por zona, y el Marco Geoestadístico es geográfico. Además, tienen huecos de cobertura y no cuentan con controles de integridad, seguridad ni respaldo. Por ello se plantea el caso de que el Gobierno de la Ciudad de México solicita una base de datos que permita recopilar, actualizar y mantener seguros estos datos en un mismo lugar.
+		
+		El presente documento detalla la administración de la base mediante PostgreSQL 18 y sus decisiones de diseño, y no busca ser un análisis de los datos. Se describen la instalación y configuración, el diseño y la implementación, la carga y validación, los usuarios y permisos, las políticas de respaldo y recuperación, la optimización de consultas, el monitoreo y mantenimiento, la migración a otro sistema gestor y la simulación de usuarios concurrentes.
+	
+	\section{Instalación y configuración del SGBD}
+		El SGBD elegido para crear la BD fue PostgreSQL ya que es un sistema gratuito, permite cumplir con todos los requerimientos solicitados y tiene una interfaz gráfica (pgAdmin 4) para su administración gráfica --- aunque este último no es indispensable para las consultas, pero servirá para una administración más sencilla. 
+		
+		Justificamos usar la versión 18 de Postgres sobre la 19 que salió recientemente ya que los componentes agregados no son indispensables para la práctica. El proceso de instalación se hizo en Windows, y su instalador puede descargarse de la página oficial (\url{https://www.postgresql.org/download/windows/}). 
+		
+		El proceso de instalación es sencillo y se puede hacer dando click en «siguiente» desde el instalador. Mantenemos la configuración básica de Postgres, lo que incluye el puerto 5432, la ruta de instalación típica (C:\textbackslash Program Files\textbackslash PostgreSQL\textbackslash 18) y la configuración regional en «Default». Completamos la instalación desmarcando la casilla de ejecución de Stack Builder y tendremos instalado Postgres. No necesitamos modificar directamente Postgres.
+		
+		En resumen, la configuración quedó así:
+	\begin{itemize}
+		\item Ruta de instalación: C:\textbackslash Program Files\textbackslash PostgreSQL\textbackslash 18
+		\item Ruta de la data: C:\textbackslash Program Files\textbackslash PostgreSQL\textbackslash 18\textbackslash data
+		\item Puerto: 5432.
+	\end{itemize}
+	\section{Diseño de la base}
+		% TODO
+		
+\end{document}

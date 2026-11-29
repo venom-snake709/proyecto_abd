@@ -1,0 +1,4 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción: escenario a resolver}{2}{section.1}%
+\contentsline {section}{\numberline {2}Instalación y configuración del SGBD}{2}{section.2}%
+\contentsline {section}{\numberline {3}Diseño de la base}{3}{section.3}%
