@@ -51,13 +51,26 @@
 		
 		El proceso de instalación es sencillo y se puede hacer dando click en «siguiente» desde el instalador. Mantenemos la configuración básica de Postgres, lo que incluye el puerto 5432, la ruta de instalación típica (C:\textbackslash Program Files\textbackslash PostgreSQL\textbackslash 18) y la configuración regional en «Default». Completamos la instalación desmarcando la casilla de ejecución de Stack Builder y tendremos instalado Postgres. No necesitamos modificar directamente Postgres.
 		
+		Para el ámbito de la configuración, casi no modificamos los parámetros por defecto en el archivo \textit{postgresql.conf}; éstos ya tienen seguridad básica integrada ---como guardar los hashes de la contraseña con scram-sha-256. Aún así añadimos ciertas configuraciones de registros (logs). En particular, habilitamos los parámetros \textbf{log\_connections} y \textbf{log\_disconnections} para mantener un registro de las conexiones para la depuración.
+			
 		En resumen, la configuración quedó así:
 	\begin{itemize}
 		\item Ruta de instalación: C:\textbackslash Program Files\textbackslash PostgreSQL\textbackslash 18
 		\item Ruta de la data: C:\textbackslash Program Files\textbackslash PostgreSQL\textbackslash 18\textbackslash data
 		\item Puerto: 5432.
+		\item Habilitar los parámetros: log\_connections y log\_disconnections
 	\end{itemize}
 	\section{Diseño de la base}
-		% TODO
+		\subsection{Análisis previo de los archivos}
+			\subsubsection{RAMA}
+				El conjunto de datos de RAMA contiene los promedios diarios de ocho variables relacionadas con contaminantes atmosféricos, desde el 1 de enero de 2015 hasta el 31 de mayo de 2023. Está compuesto por 3,073 registros y nueve columnas: una correspondiente a la fecha (en formato AAAA-MM-DD) y ocho a los contaminantes CO, NO, NO2, NOX, O3, PM10, PM2.5 y SO2.
+			\subsection{Índice de Calidad del Aire (ICA)}
+				El conjunto de datos del ICA está compuesto por cinco archivos correspondientes al periodo 2018–2022, con un total de 33,552 registros. Cada archivo contiene información horaria organizada por fecha, hora y cinco zonas de la Ciudad de México: Noroeste, Noreste, Centro, Suroeste y Sureste.
+				
+				El archivo de 2018 contiene 28 columnas, mientras que los correspondientes a 2019–2022 contienen 33. La cantidad de registros de cada archivo es de: 8,760 para 2018, 8,760 para 2019, 8,784 para 2020, 5,832 para 2021 y 1,416 para 2022. Los tres primeros presentan la cantidad de registros correspondiente a un año completo, mientras que los dos últimos tienen una cobertura temporal parcial.
+				
+				Asimismo, se identificaron valores faltantes en los archivos. Estos se conservarán como información no disponible y no se sustituirán arbitrariamente durante la carga. Las fechas se encuentran representadas mediante marcas temporales y las horas de observación se almacenan en un campo independiente.
+			\subsubsection{Marco Geoestadístico}
+				Está difícil. 
 		
 \end{document}
