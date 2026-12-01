@@ -61,16 +61,18 @@
 		\item Habilitar los parámetros: log\_connections y log\_disconnections
 	\end{itemize}
 	\section{Diseño de la base}
-		\subsection{Análisis previo de los archivos}
-			\subsubsection{RAMA}
-				El conjunto de datos de RAMA contiene los promedios diarios de ocho variables relacionadas con contaminantes atmosféricos, desde el 1 de enero de 2015 hasta el 31 de mayo de 2023. Está compuesto por 3,073 registros y nueve columnas: una correspondiente a la fecha (en formato AAAA-MM-DD) y ocho a los contaminantes CO, NO, NO2, NOX, O3, PM10, PM2.5 y SO2.
-			\subsection{Índice de Calidad del Aire (ICA)}
-				El conjunto de datos del ICA está compuesto por cinco archivos correspondientes al periodo 2018–2022, con un total de 33,552 registros. Cada archivo contiene información horaria organizada por fecha, hora y cinco zonas de la Ciudad de México: Noroeste, Noreste, Centro, Suroeste y Sureste.
+		\subsection{RAMA}
+			El conjunto de datos de RAMA contiene los promedios diarios de ocho variables relacionadas con contaminantes atmosféricos, desde el 1 de enero de 2015 hasta el 31 de mayo de 2023. Está compuesto por 3,073 registros y nueve columnas: una correspondiente a la fecha (en formato AAAA-MM-DD) y ocho a los contaminantes CO, NO, NO2, NOX, O3, PM10, PM2.5 y SO2.
+		\subsection{Índice de Calidad del Aire (ICA)}
+			El conjunto de datos del ICA está compuesto por cinco archivos correspondientes al periodo 2018–2022, con un total de 33,552 registros. Cada archivo contiene información horaria organizada por fecha, hora y cinco zonas de la Ciudad de México: Noroeste, Noreste, Centro, Suroeste y Sureste.
 				
-				El archivo de 2018 contiene 28 columnas, mientras que los correspondientes a 2019–2022 contienen 33. La cantidad de registros de cada archivo es de: 8,760 para 2018, 8,760 para 2019, 8,784 para 2020, 5,832 para 2021 y 1,416 para 2022. Los tres primeros presentan la cantidad de registros correspondiente a un año completo, mientras que los dos últimos tienen una cobertura temporal parcial.
+			El archivo de 2018 contiene 28 columnas, mientras que los correspondientes a 2019–2022 contienen 33. La cantidad de registros de cada archivo es de: 8,760 para 2018, 8,760 para 2019, 8,784 para 2020, 5,832 para 2021 y 1,416 para 2022. Los tres primeros presentan la cantidad de registros correspondiente a un año completo, mientras que los dos últimos tienen una cobertura temporal parcial.
 				
-				Asimismo, se identificaron valores faltantes en los archivos. Estos se conservarán como información no disponible y no se sustituirán arbitrariamente durante la carga. Las fechas se encuentran representadas mediante marcas temporales y las horas de observación se almacenan en un campo independiente.
-			\subsubsection{Marco Geoestadístico}
-				Está difícil. 
-		
+			Asimismo, se identificaron valores faltantes en los archivos. Estos se conservarán como información no disponible y no se sustituirán arbitrariamente durante la carga. Las fechas se encuentran representadas mediante marcas temporales y las horas de observación se almacenan en un campo independiente.
+		\subsection{Marco Geoestadístico (MG)}
+			El Marco Geoestadístico (MG) del INEGI organiza el territorio nacional en áreas identificadas mediante claves únicas. Para este proyecto usamos la edición de diciembre de 2022 correspondiente a la Ciudad de México (clave 09) y revisamos los archivos disponibles. Nos interesan especialmente los archivos .dbf, que contienen información en forma de tabla. En cambio, descartamos los archivos .shp, ya que los datos de RAMA e ICA que utilizamos no incluyen coordenadas asociadas a cada registro con las cuales relacionarlos espacialmente.
+			
+			Los archivos seleccionados son \textit{09ent.dbf} y \textit{09mun.dbf}. El primero contiene la identificación de la Ciudad de México, mientras que el segundo registra sus 16 alcaldías. Ambos comparten el campo CVE\_ENT, por lo que podemos relacionarlos directamente.
+			
+			Las otras 13 capas contienen información sobre AGEB, manzanas, localidades, ejes de vialidad, frentes de manzana y servicios. No los consideramos porque, aunque pueden relacionarse entre sí dentro del MG, no tienen un vínculo directo con los datos de RAMA e ICA que utilizamos. Incluirlos habría añadido tablas que no aportarían información útil a las consultas del proyecto y que quedarían separadas y aisladas.
 \end{document}
